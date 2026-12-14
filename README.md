@@ -2,6 +2,9 @@
 
 Εδώ δημοσιεύονται οι προσωρινές εκδόσεις της εφαρμογής για δοκιμή.
 
+**Android: κατέβασε το APK και εγκατέστησέ το:** https://github.com/BouzoukisGiannisIT/efarmogi-archaion-releases/raw/main/downloads/efarmogi-archaion-v0.1.0.apk
+(στο κινητό θα σου ζητήσει να επιτρέψεις την «εγκατάσταση από άγνωστες πηγές»)
+
 **Δοκίμασέ την στον browser (καλύτερα από κινητό):** https://bouzoukisgiannisit.github.io/efarmogi-archaion-releases/
 
 ## Εκδόσεις
