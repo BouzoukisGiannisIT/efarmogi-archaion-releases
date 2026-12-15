@@ -1,0 +1,9 @@
+{
+  "version": "0.3.0",
+  "apk": "https://raw.githubusercontent.com/BouzoukisGiannisIT/efarmogi-archaion-releases/main/downloads/matheion-v0.3.0.apk",
+  "notes": [
+    "Νέο όνομα και λογότυπο: Μαθείον",
+    "Διαδραστική περιήγηση, ήχοι, δραχμές και Αγορά"
+  ],
+  "mandatory": false
+}
