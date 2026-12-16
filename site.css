@@ -1,0 +1,217 @@
+/* Μαθείον: ιστοσελίδα. Παλέτα «Αιγαίο»: νύχτα, θάλασσα, μάρμαρο, ήλιος, ελιά. */
+:root {
+  --night: #0B2E59;
+  --night-deep: #071d39;
+  --sea: #0D5EAF;
+  --sea-dark: #0A4A8A;
+  --marble: #F4F7FB;
+  --stone: #D4E1EF;
+  --ink: #14253B;
+  --ink-soft: #4E5F75;
+  --sun: #F5B700;
+  --sun-dark: #B38600;
+  --olive: #5E9C2F;
+  --olive-dark: #3F6B1E;
+  --clay: #C4452F;
+  --display: 'GFS Didot', 'Didot', 'Bodoni 72', Georgia, serif;
+  --text: 'Commissioner', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --measure: 34rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--text); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--marble); }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--sea); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Πλοήγηση ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: .9rem clamp(1rem, 4vw, 2.5rem);
+  color: #fff;
+  transition: background .35s ease, color .35s ease, box-shadow .35s ease;
+}
+.nav.solid { background: rgba(244, 247, 251, .92); backdrop-filter: blur(10px); color: var(--night); box-shadow: 0 1px 0 var(--stone); }
+.nav .brand { display: flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none; font-family: var(--display); font-size: 1.6rem; line-height: 1; }
+.nav .brand img { width: 34px; height: 34px; }
+.nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav ul a { color: inherit; text-decoration: none; font-weight: 600; font-size: .98rem; opacity: .85; }
+.nav ul a:hover, .nav ul a[aria-current="page"] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font: 700 1rem/1 var(--text); text-decoration: none; cursor: pointer;
+  padding: .95rem 1.4rem; border-radius: 14px; border: 0;
+  background: var(--sun); color: var(--night); box-shadow: 0 4px 0 var(--sun-dark);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sun-dark); }
+.btn.sea { background: var(--sea); color: #fff; box-shadow: 0 4px 0 var(--sea-dark); }
+.btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.nav .btn { padding: .65rem 1rem; font-size: .92rem; }
+@media (max-width: 720px) {
+  .nav ul { display: none; }
+  .nav .btn { margin-left: auto; }
+}
+
+/* ---------- Αρχική: σκηνή ναού ---------- */
+.hero { position: relative; height: 280vh; background: var(--night-deep); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; }
+.sky, .sky-day { position: absolute; inset: 0; }
+.sky { background: radial-gradient(120% 80% at 50% 0%, #123a6b 0%, var(--night) 45%, var(--night-deep) 100%); }
+.sky-day { background: linear-gradient(180deg, #0a4a8a 0%, var(--sea) 45%, #3f86cf 78%, #f5c84a 100%); opacity: 0; }
+.stars { position: absolute; inset: 0; }
+.stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .8; }
+.scene { position: absolute; left: 50%; bottom: 0; width: min(760px, 120vw); transform: translateX(-50%); }
+.scene svg { width: 100%; height: auto; overflow: visible; }
+.waves { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(min(760px, 120vw) * 0.085); }
+.hero-copy {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+  padding: 0 1.25rem 30vh; pointer-events: none;
+}
+.hero-copy h1 {
+  font-family: var(--display); font-weight: 400; margin: 0;
+  font-size: clamp(3.6rem, 13vw, 9.5rem); line-height: .9; letter-spacing: -.01em;
+}
+.hero-copy p { margin: 1rem auto 0; max-width: 30rem; font-size: clamp(1.05rem, 2.4vw, 1.3rem); opacity: .9; }
+.hero-copy .actions { margin-top: 1.6rem; display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; pointer-events: auto; }
+.intro-line {
+  position: absolute; left: 0; right: 0; top: 34%; text-align: center; padding: 0 1.5rem;
+  font-family: var(--display); font-size: clamp(1.7rem, 4.6vw, 3rem); line-height: 1.15;
+}
+.intro-line small { display: block; margin-top: .9rem; font-family: var(--text); font-size: 1rem; opacity: .7; }
+.scroll-hint { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); font-size: .9rem; opacity: .7; }
+
+/* ---------- Ενότητες ---------- */
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+section.block { padding: clamp(4.5rem, 10vw, 8rem) 0; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 5.5vw, 3.8rem); line-height: 1.05; margin: 0 0 1rem; color: var(--night); }
+h3 { font-size: 1.25rem; margin: 0 0 .35rem; color: var(--night); }
+.lead { font-size: 1.2rem; color: var(--ink-soft); max-width: var(--measure); margin: 0; }
+
+/* Πώς μαθαίνεις: βήματα αριστερά, κινητό που μένει σταθερό δεξιά */
+.how { display: grid; grid-template-columns: 1fr minmax(260px, 340px); gap: clamp(2rem, 6vw, 6rem); }
+.steps { list-style: none; margin: 3rem 0 0; padding: 0; counter-reset: step; }
+.steps li { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding-left: 4.2rem; position: relative; counter-increment: step; opacity: .38; transition: opacity .5s ease; }
+.steps li.active { opacity: 1; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 50%; translate: 0 -50%;
+  width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--display); font-size: 1.5rem; color: #fff; background: var(--sea); box-shadow: 0 4px 0 var(--sea-dark);
+}
+.steps li.active::before { background: var(--sun); color: var(--night); box-shadow: 0 4px 0 var(--sun-dark); }
+.steps p { margin: 0; max-width: 28rem; color: var(--ink-soft); }
+.steps .inline-shot { display: none; }
+.phone-col { position: relative; }
+.phone {
+  position: sticky; top: calc(50vh - min(300px, 39vh));
+  height: min(600px, 78vh); width: auto; aspect-ratio: 390 / 844; margin-left: auto;
+  border-radius: 38px; background: #0c1626; padding: 10px; box-shadow: 0 30px 60px -20px rgba(11, 46, 89, .45);
+}
+.phone .screen { position: relative; width: 100%; height: 100%; border-radius: 29px; overflow: hidden; background: var(--marble); }
+.phone .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.03); transition: opacity .6s ease, transform .6s ease; }
+.phone .screen img.on { opacity: 1; transform: none; }
+@media (max-width: 820px) {
+  .how { grid-template-columns: 1fr; }
+  .phone-col { display: none; }
+  .steps li { min-height: 0; padding: 0 0 3rem 4.2rem; opacity: 1; }
+  .steps li::before { top: 1.4rem; }
+  .steps .inline-shot { display: block; width: min(300px, 100%); margin-top: 1.25rem; border-radius: 22px; border: 8px solid #0c1626; }
+}
+
+/* Τι το κάνει διαφορετικό */
+.diff { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.diff .kleio { width: 100%; max-width: 260px; }
+.diff dl { margin: 0; display: grid; gap: 2rem; }
+.diff dt { font-weight: 700; font-size: 1.2rem; color: var(--night); }
+.diff dd { margin: .3rem 0 0; color: var(--ink-soft); max-width: var(--measure); }
+.greek-sample { font-family: var(--display); font-size: 1.3rem; color: var(--sea); }
+@media (max-width: 720px) { .diff { grid-template-columns: 1fr; } .diff .kleio { max-width: 160px; } }
+
+/* Ήχοι */
+.sound { background: var(--night); color: #fff; }
+.sound h2 { color: #fff; }
+.sound .lead { color: rgba(255, 255, 255, .78); }
+.pads { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+.pad {
+  display: flex; align-items: center; gap: .9rem; cursor: pointer;
+  font: 600 1rem var(--text); color: #fff; background: rgba(255, 255, 255, .06);
+  border: 2px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: .55rem 1.2rem .55rem .55rem;
+  transition: background .2s ease, border-color .2s ease;
+}
+.pad:hover { background: rgba(255, 255, 255, .12); }
+.pad .disc { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--night); }
+.pad .bars { display: flex; gap: 3px; height: 1.1rem; align-items: end; }
+.pad .bars i { width: 3px; height: 30%; background: currentColor; border-radius: 2px; opacity: .5; }
+.pad.playing { border-color: var(--sun); }
+.pad.playing .bars i { animation: bar .6s ease-in-out infinite alternate; opacity: 1; }
+.pad.playing .bars i:nth-child(2) { animation-delay: .15s; }
+.pad.playing .bars i:nth-child(3) { animation-delay: .3s; }
+.pad.playing .bars i:nth-child(4) { animation-delay: .45s; }
+@keyframes bar { to { height: 100%; } }
+.sound small { display: block; margin-top: 1.5rem; color: rgba(255, 255, 255, .6); }
+
+/* Για ποιον */
+.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem 4rem; margin-top: 2.5rem; }
+.who p { margin: 0; color: var(--ink-soft); }
+.who a { font-weight: 600; }
+
+/* Κατέβασμα */
+.get { background: linear-gradient(180deg, var(--sea) 0%, var(--sea-dark) 100%); color: #fff; text-align: center; }
+.get h2 { color: #fff; }
+.get .lead { color: rgba(255, 255, 255, .85); margin-inline: auto; }
+.get .actions { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+.get small { display: block; margin-top: 1.4rem; opacity: .75; }
+
+/* Υποσέλιδο */
+footer { background: var(--night-deep); color: rgba(255, 255, 255, .75); padding: 2.5rem 0; font-size: .95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+footer a { color: #fff; }
+footer .brand { font-family: var(--display); font-size: 1.4rem; color: #fff; margin-right: auto; }
+
+/* ---------- Εσωτερικές σελίδες ---------- */
+.page-head { background: var(--night); color: #fff; padding: 9rem 0 4rem; }
+.page-head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; margin: 0 0 1rem; }
+.page-head p { margin: 0; max-width: var(--measure); font-size: 1.15rem; opacity: .85; }
+
+/* Εκδόσεις: χρονολόγιο */
+.latest { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; padding: 2rem 0 3rem; border-bottom: 2px solid var(--stone); }
+.latest .ver { font-family: var(--display); font-size: 3.4rem; line-height: 1; color: var(--night); }
+.latest p { margin: 0; color: var(--ink-soft); }
+.timeline { list-style: none; margin: 3rem 0 0; padding: 0 0 0 2rem; border-left: 3px solid var(--stone); }
+.timeline li { position: relative; padding: 0 0 3rem 1.5rem; }
+.timeline li::before { content: ''; position: absolute; left: calc(-2rem - 10px); top: .45rem; width: 17px; height: 17px; border-radius: 50%; background: var(--marble); border: 3px solid var(--sea); }
+.timeline li:first-child::before { background: var(--sun); border-color: var(--sun-dark); }
+.timeline h3 { font-family: var(--display); font-weight: 400; font-size: 2rem; margin: 0; }
+.timeline time { color: var(--ink-soft); font-size: .95rem; }
+.timeline ul { margin: .8rem 0 0; padding-left: 1.2rem; max-width: 40rem; }
+.timeline li li { padding: 0 0 .3rem; }
+.timeline li li::before { display: none; }
+.timeline .files { margin-top: .8rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size: .95rem; }
+
+/* Πακέτα */
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; align-items: stretch; }
+.plan { display: flex; flex-direction: column; gap: .9rem; padding: 2rem 1.6rem; border-radius: 22px; background: #fff; border: 2px solid var(--stone); }
+.plan.main { background: var(--night); color: #fff; border-color: var(--night); position: relative; }
+.plan.main h3, .plan.main .price { color: #fff; }
+.plan.main .note { color: var(--sun); font-weight: 700; font-size: .95rem; }
+.plan h3 { font-family: var(--display); font-weight: 400; font-size: 2rem; margin: 0; }
+.plan .price { font-size: 2.3rem; font-weight: 800; color: var(--night); line-height: 1; }
+.plan .price small { font-size: 1rem; font-weight: 500; opacity: .75; }
+.plan .alt { margin: -.4rem 0 0; font-size: .95rem; opacity: .8; }
+.plan ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+.plan .btn { margin-top: auto; }
+.fineprint { margin-top: 2.5rem; color: var(--ink-soft); max-width: 44rem; font-size: .98rem; }
+.faq { margin-top: 4rem; display: grid; gap: 1rem; max-width: 46rem; }
+.faq details { border-bottom: 2px solid var(--stone); padding: 1rem 0; }
+.faq summary { cursor: pointer; font-weight: 700; color: var(--night); font-size: 1.1rem; }
+.faq p { margin: .6rem 0 0; color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero { height: auto; }
+  .stage { position: relative; }
+  .phone .screen img, .steps li { transition: none; }
+  .pad.playing .bars i { animation: none; }
+}

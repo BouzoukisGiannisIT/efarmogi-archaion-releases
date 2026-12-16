@@ -1,36 +1,216 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>Μαθείον</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-    </style>
-  <meta name="theme-color" content="#0D5EAF">
-<link rel="icon" href="/efarmogi-archaion-releases/favicon.ico"/></head>
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Μαθείον · Αρχαία Ελληνικά σαν παιχνίδι</title>
+<meta name="description" content="Μάθε Αρχαία Ελληνικά με σύντομα μαθήματα, σερί ημερών και ασκήσεις με το δάχτυλο. Σχολική ύλη από την Α' Γυμνασίου, για μαθητές και ενήλικες.">
+<meta name="theme-color" content="#0B2E59">
+<meta property="og:title" content="Μαθείον · Αρχαία Ελληνικά σαν παιχνίδι">
+<meta property="og:description" content="Σύντομα μαθήματα, σερί ημερών και ασκήσεις με το δάχτυλο.">
+<meta property="og:image" content="img/path.webp">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&family=GFS+Didot&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
 
-  <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="/efarmogi-archaion-releases/_expo/static/js/web/index-7becec692f215b827bba2b4588b39eee.js" defer></script>
+<header class="nav" id="nav">
+  <a class="brand" href="./"><img src="img/mark.svg" alt="" width="34" height="34">Μαθείον</a>
+  <ul>
+    <li><a href="./" aria-current="page">Αρχική</a></li>
+    <li><a href="ekdoseis.html">Εκδόσεις</a></li>
+    <li><a href="paketa.html">Πακέτα</a></li>
+  </ul>
+  <a class="btn" href="app/">Δοκίμασέ το</a>
+</header>
+
+<main>
+  <!-- Η σκηνή: καθώς κυλάς, χτίζεται ο ναός και ανατέλλει ο ήλιος -->
+  <section class="hero" id="hero" aria-label="Μαθείον">
+    <div class="stage">
+      <div class="sky"></div>
+      <div class="sky-day" id="day"></div>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+
+      <p class="intro-line" id="intro">Τα Αρχαία δεν είναι πια αποστήθιση.<small>Κύλησε προς τα κάτω</small></p>
+
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 800 470">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#FFE08A" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#F5B700" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="above-sea"><rect x="-200" y="-400" width="1200" height="805"/></clipPath>
+          </defs>
+          <g clip-path="url(#above-sea)">
+            <g id="sun">
+              <circle cx="400" cy="55" r="90" fill="url(#glow)"/>
+              <circle cx="400" cy="55" r="25" fill="#F5B700"/>
+            </g>
+            <g transform="translate(150 -10) scale(5)">
+              <g id="colL">
+                <rect x="17" y="22" width="16" height="56" rx="2" fill="#fff"/>
+                <rect x="14" y="18" width="22" height="7" rx="2" fill="#fff"/>
+                <rect x="14" y="76" width="22" height="6" rx="2" fill="#fff"/>
+                <rect x="21" y="28" width="1.6" height="44" rx=".8" fill="#0D5EAF" opacity=".35"/>
+                <rect x="25" y="28" width="1.6" height="44" rx=".8" fill="#0D5EAF" opacity=".35"/>
+                <rect x="29" y="28" width="1.6" height="44" rx=".8" fill="#0D5EAF" opacity=".2"/>
+              </g>
+              <g id="colR">
+                <rect x="67" y="22" width="16" height="56" rx="2" fill="#fff"/>
+                <rect x="64" y="18" width="22" height="7" rx="2" fill="#fff"/>
+                <rect x="64" y="76" width="22" height="6" rx="2" fill="#fff"/>
+                <rect x="71" y="28" width="1.6" height="44" rx=".8" fill="#0D5EAF" opacity=".35"/>
+                <rect x="75" y="28" width="1.6" height="44" rx=".8" fill="#0D5EAF" opacity=".35"/>
+                <rect x="79" y="28" width="1.6" height="44" rx=".8" fill="#0D5EAF" opacity=".2"/>
+              </g>
+              <path id="vee" d="M34 22 L50 52 L66 22" stroke="#F5B700" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Αιγαίο, σε όλο το πλάτος -->
+      <svg class="waves" viewBox="0 0 1600 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 8 C 100 0, 200 16, 300 8 S 500 0, 600 8 S 800 16, 900 8 S 1100 0, 1200 8 S 1400 16, 1500 8 S 1700 0, 1800 8 V 80 H 0 Z" fill="#0A4A8A"/>
+        <path id="wave" d="M-200 28 C -100 20, 0 36, 100 28 S 300 20, 400 28 S 600 36, 700 28 S 900 20, 1000 28 S 1200 36, 1300 28 S 1500 20, 1600 28 S 1800 36, 1900 28 V 80 H -200 Z" fill="#0B2E59" opacity=".85"/>
+      </svg>
+
+      <div class="hero-copy" id="copy">
+        <h1>Μαθείον</h1>
+        <p>Αρχαία Ελληνικά σαν παιχνίδι. Σύντομα μαθήματα, σερί ημερών και ασκήσεις που λύνεις με το δάχτυλο.</p>
+        <div class="actions">
+          <a class="btn" href="downloads/matheion-v0.3.1.apk" data-latest-apk>Κατέβασε για Android</a>
+          <a class="btn ghost" href="app/">Άνοιξέ το στον browser</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Πώς μαθαίνεις: πραγματική ακολουθία, γι' αυτό αριθμημένη -->
+  <section class="block" id="how">
+    <div class="wrap how">
+      <div>
+        <h2>Πέντε λεπτά τη μέρα αρκούν</h2>
+        <p class="lead">Κάθε μάθημα είναι μια σειρά από μικρές ασκήσεις. Τελειώνεις ένα στη στάση του λεωφορείου και το επόμενο ξεκλειδώνει.</p>
+        <ol class="steps" id="steps">
+          <li data-shot="0">
+            <h3>Διάλεξε το επόμενο βήμα στο μονοπάτι</h3>
+            <p>Οι ενότητες ακολουθούν τη σχολική ύλη, από το αλφάβητο και τα πνεύματα ως τις κλίσεις. Αν ξέρεις ήδη αρκετά, ένα σύντομο τεστ σε πάει κατευθείαν στο επίπεδό σου.</p>
+            <img class="inline-shot" src="img/path.webp" alt="Το μονοπάτι μαθημάτων με ολοκληρωμένα και επόμενα μαθήματα" loading="lazy" width="390" height="844">
+          </li>
+          <li data-shot="1">
+            <h3>Απάντησε με ένα άγγιγμα</h3>
+            <p>Επιλογές, πλακίδια, αντιστοιχίσεις, κενά, πίνακες κλίσεων και ακουστικές ασκήσεις. Δεν χρειάζεται να πληκτρολογήσεις πολυτονικό. Όταν κάνεις λάθος, η άσκηση ξαναέρχεται στο τέλος του μαθήματος.</p>
+            <img class="inline-shot" src="img/lesson.webp" alt="Άσκηση: Πώς λέγεται το γράμμα Θ; Σωστή απάντηση θῆτα" loading="lazy" width="390" height="844">
+          </li>
+          <li data-shot="2">
+            <h3>Κράτα το σερί σου ζωντανό</h3>
+            <p>Κάθε μέρα που μαθαίνεις, το σερί μεγαλώνει. Κερδίζεις XP και δραχμές, ολοκληρώνεις ημερήσιες αποστολές και αγοράζεις πάγωμα σερί για τις δύσκολες μέρες.</p>
+            <img class="inline-shot" src="img/agora.webp" alt="Η Αγορά με ημερήσιες αποστολές, γέμισμα καρδιών και πάγωμα σερί" loading="lazy" width="390" height="844">
+          </li>
+        </ol>
+      </div>
+      <div class="phone-col" aria-hidden="true">
+        <div class="phone">
+          <div class="screen" id="screen">
+            <img src="img/path.webp" alt="" class="on">
+            <img src="img/lesson.webp" alt="">
+            <img src="img/agora.webp" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="why" style="padding-top: 0">
+    <div class="wrap diff">
+      <img class="kleio" src="img/kleio.svg" alt="Η Κλειώ, ο αμφορέας-μασκότ του Μαθείου, χαιρετά" width="240" height="296" loading="lazy">
+      <div>
+        <h2>Φτιαγμένο για τα ελληνικά, όχι μεταφρασμένο</h2>
+        <dl>
+          <div>
+            <dt>Η ύλη του σχολείου, βήμα βήμα</dt>
+            <dd>Ξεκινάς από την Α' Γυμνασίου και προχωράς με τη σειρά των σχολικών βιβλίων. Υπάρχει και ελεύθερη πορεία για όσους μαθαίνουν για τη χαρά τους.</dd>
+          </div>
+          <div>
+            <dt>Πολυτονικό χωρίς πονοκέφαλο</dt>
+            <dd>Βλέπεις, ακούς και αναγνωρίζεις τόνους και πνεύματα, χωρίς ειδικό πληκτρολόγιο. <span class="greek-sample">ὁ λόγος, τοῦ λόγου, τῷ λόγῳ</span></dd>
+          </div>
+          <div>
+            <dt>Η Κλειώ σε περιμένει</dt>
+            <dd>Ένας αμφορέας με μαίανδρο και κλαδί ελιάς. Σου θυμίζει το μάθημα της ημέρας, χαίρεται με τις επιτυχίες σου και σου εξηγεί τα λάθη.</dd>
+          </div>
+          <div>
+            <dt>Η πρόοδός σου, παντού</dt>
+            <dd>Με λογαριασμό η πρόοδος συγχρονίζεται σε όλες τις συσκευές και μπαίνεις στην εβδομαδιαία κατάταξη. Χωρίς λογαριασμό, όλα μένουν στο κινητό σου.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sound" id="sound">
+    <div class="wrap">
+      <h2>Ακούγεται σαν Ελλάδα</h2>
+      <p class="lead">Κάθε σωστή απάντηση παίζει λίγο μπουζούκι. Το σερί το γιορτάζει ένα τουμπελέκι, και τα πλακίδια ακούγονται σαν κομπολόι. Δοκίμασέ τα:</p>
+      <div class="pads" id="pads">
+        <button class="pad" data-src="sounds/correct.wav"><span class="disc" aria-hidden="true">▶</span>Σωστή απάντηση<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="pad" data-src="sounds/complete.wav"><span class="disc" aria-hidden="true">▶</span>Τέλος μαθήματος<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="pad" data-src="sounds/streak.wav"><span class="disc" aria-hidden="true">▶</span>Σερί<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="pad" data-src="sounds/achievement.wav"><span class="disc" aria-hidden="true">▶</span>Επίτευγμα<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      </div>
+      <small>Όλοι οι ήχοι είναι πρωτότυποι, φτιαγμένοι για το Μαθείον στον δρόμο Χιτζάζ. Κλείνουν με ένα άγγιγμα από τις ρυθμίσεις.</small>
+    </div>
+  </section>
+
+  <section class="block" id="who">
+    <div class="wrap">
+      <h2>Για ποιον είναι</h2>
+      <div class="who">
+        <div>
+          <h3>Μαθητές Γυμνασίου και Λυκείου</h3>
+          <p>Επανάληψη στην ύλη της τάξης σου, λίγο κάθε μέρα, αντί για διάβασμα της τελευταίας στιγμής πριν το διαγώνισμα.</p>
+        </div>
+        <div>
+          <h3>Ενήλικες που θέλουν να ξαναθυμηθούν</h3>
+          <p>Ξαναπιάσε τη γλώσσα που άφησες στο σχολείο, ή μάθε τη για πρώτη φορά, με τον δικό σου ρυθμό.</p>
+        </div>
+        <div>
+          <h3>Φροντιστήρια και σχολεία</h3>
+          <p>Άδειες για τάξεις και καθηγητές. Δες τα <a href="paketa.html">πακέτα</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block get" id="get">
+    <div class="wrap">
+      <h2>Ξεκίνα το πρώτο σου μάθημα</h2>
+      <p class="lead">Είναι δωρεάν και ξεκινάς χωρίς λογαριασμό.</p>
+      <div class="actions">
+        <a class="btn" href="downloads/matheion-v0.3.1.apk" data-latest-apk>Κατέβασε για Android</a>
+        <a class="btn ghost" href="app/">Άνοιξέ το στον browser</a>
+      </div>
+      <small>Δοκιμαστική έκδοση <span data-latest-ver>0.3.1</span>. Η εφαρμογή για iPhone έρχεται σύντομα.</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Μαθείον</span>
+    <a href="ekdoseis.html">Εκδόσεις</a>
+    <a href="paketa.html">Πακέτα</a>
+    <a href="delete-account.html">Διαγραφή λογαριασμού</a>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
 </body>
 </html>

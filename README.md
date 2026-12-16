@@ -5,7 +5,7 @@
 **Android: κατέβασε το APK και εγκατέστησέ το:** https://github.com/BouzoukisGiannisIT/efarmogi-archaion-releases/raw/main/downloads/matheion-v0.3.1.apk
 (στο κινητό θα σου ζητήσει να επιτρέψεις την «εγκατάσταση από άγνωστες πηγές»)
 
-**Δοκίμασέ την στον browser (καλύτερα από κινητό):** https://bouzoukisgiannisit.github.io/efarmogi-archaion-releases/
+**Δοκίμασέ την στον browser (καλύτερα από κινητό):** https://bouzoukisgiannisit.github.io/efarmogi-archaion-releases/app/ (ιστοσελίδα: https://bouzoukisgiannisit.github.io/efarmogi-archaion-releases/)
 
 ## Εκδόσεις
 
