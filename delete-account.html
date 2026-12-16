@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Μαθείον · Διαγραφή λογαριασμού</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #F7FAFD; color: #14253B; }
+  main { max-width: 460px; margin: 0 auto; padding: 32px 20px; }
+  h1 { color: #0B2E59; font-size: 26px; margin: 0 0 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; font-weight: 900; font-size: 22px; color: #0B2E59; }
+  .card { background: #fff; border: 2px solid #D4E1EF; border-radius: 16px; padding: 18px; display: grid; gap: 12px; }
+  input { font-size: 16px; padding: 12px 14px; border: 2px solid #D4E1EF; border-radius: 10px; background: #F7FAFD; }
+  button { font-size: 16px; font-weight: 800; padding: 14px; border: 0; border-radius: 14px; color: #fff; background: #C4452F; box-shadow: 0 4px 0 #9C3524; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  label { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; }
+  .msg { font-weight: 700; }
+  .ok { color: #3F6B1E; } .err { color: #9C3524; }
+  p { line-height: 1.5; }
+  small { color: #5B6B80; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0D5EAF"/><g transform="translate(8 6) scale(0.84)"><rect x="17" y="22" width="16" height="56" rx="2" fill="#fff"/><rect x="14" y="18" width="22" height="7" rx="2" fill="#fff"/><rect x="14" y="76" width="22" height="6" rx="2" fill="#fff"/><rect x="67" y="22" width="16" height="56" rx="2" fill="#fff"/><rect x="64" y="18" width="22" height="7" rx="2" fill="#fff"/><rect x="64" y="76" width="22" height="6" rx="2" fill="#fff"/><path d="M34 22 L50 52 L66 22" stroke="#F5B700" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="50" cy="13" r="5" fill="#F5B700"/></g></svg>
+    Μαθείον
+  </div>
+  <h1>Διαγραφή λογαριασμού</h1>
+  <p>Εδώ μπορείς να διαγράψεις οριστικά τον λογαριασμό σου στο Μαθείον. Διαγράφονται το email και ο κωδικός σου, το όνομά σου στην κατάταξη και η πρόοδος που είναι αποθηκευμένη στο cloud. Δεν κρατάμε αντίγραφο. Η διαγραφή γίνεται αμέσως και δεν αναιρείται.</p>
+  <p><small>Μπορείς να το κάνεις και μέσα από την εφαρμογή: Προφίλ → Λογαριασμός → Διαγραφή λογαριασμού.</small></p>
+  <form class="card" id="f">
+    <input id="email" type="email" placeholder="email" autocomplete="email" required>
+    <input id="pw" type="password" placeholder="κωδικός" autocomplete="current-password" required>
+    <label><input id="sure" type="checkbox"> Καταλαβαίνω ότι ο λογαριασμός και η πρόοδός μου θα διαγραφούν οριστικά.</label>
+    <button id="go" type="submit" disabled>Διαγραφή λογαριασμού</button>
+    <div id="msg" class="msg" role="status"></div>
+  </form>
+</main>
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  const supabase = createClient('https://meuajinammhwfldxcjpg.supabase.co', 'sb_publishable_Au4whKCAZXsMyu0_W0d4Zg_-_RNRmKo', { auth: { persistSession: false } });
+  const $ = (id) => document.getElementById(id);
+  const msg = (t, ok) => { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); };
+  const sync = () => { $('go').disabled = !($('sure').checked && $('email').value && $('pw').value.length >= 6); };
+  ['sure', 'email', 'pw'].forEach((id) => $(id).addEventListener('input', sync));
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('go').disabled = true;
+    msg('Γίνεται διαγραφή…', true);
+    const { error: signErr } = await supabase.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pw').value });
+    if (signErr) { msg(/invalid login/i.test(signErr.message) ? 'Λάθος email ή κωδικός.' : signErr.message); sync(); return; }
+    const { error } = await supabase.rpc('delete_my_account');
+    if (error) { msg('Η διαγραφή απέτυχε: ' + error.message); sync(); return; }
+    await supabase.auth.signOut({ scope: 'local' });
+    $('f').reset();
+    msg('Ο λογαριασμός σου διαγράφηκε οριστικά. Ευχαριστούμε που έμαθες μαζί μας!', true);
+  });
+</script>
+</body>
+</html>
