@@ -2,7 +2,7 @@
 
 Εδώ δημοσιεύονται οι προσωρινές εκδόσεις της εφαρμογής για δοκιμή.
 
-**Android: κατέβασε το APK και εγκατέστησέ το:** https://github.com/BouzoukisGiannisIT/efarmogi-archaion-releases/raw/main/downloads/efarmogi-archaion-v0.2.0.apk
+**Android: κατέβασε το APK και εγκατέστησέ το:** https://github.com/BouzoukisGiannisIT/efarmogi-archaion-releases/raw/main/downloads/matheion-v0.3.0.apk
 (στο κινητό θα σου ζητήσει να επιτρέψεις την «εγκατάσταση από άγνωστες πηγές»)
 
 **Δοκίμασέ την στον browser (καλύτερα από κινητό):** https://bouzoukisgiannisit.github.io/efarmogi-archaion-releases/
@@ -15,7 +15,7 @@
 - Ήχοι με ελληνικό άκουσμα (μπουζούκι, τουμπελέκι, κομπολόι) και δόνηση, με διακόπτες στο Προφίλ.
 - Δραχμές, Αγορά (γέμισμα καρδιών, πάγωμα σερί), ημερήσιες αποστολές, σερί σωστών απαντήσεων.
 - Ενημέρωση μέσα στην εφαρμογή (Android): η εφαρμογή διαβάζει το `latest.json` και προτείνει το νέο APK με ένα πάτημα.
-- Web: `downloads/matheion-web-v0.3.0.zip`. Το APK προστίθεται μόλις τελειώσει η κατασκευή του.
+- Web: `downloads/matheion-web-v0.3.0.zip`. APK: `downloads/matheion-v0.3.0.apk`.
 
 ### v0.2.2 (16/12/2026)
 - Λογαριασμοί ενεργοί: εγγραφή και σύνδεση με email και κωδικό, συγχρονισμός προόδου, εβδομαδιαία κατάταξη
