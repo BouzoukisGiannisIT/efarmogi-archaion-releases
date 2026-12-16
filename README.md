@@ -2,12 +2,18 @@
 
 Εδώ δημοσιεύονται οι προσωρινές εκδόσεις της εφαρμογής για δοκιμή.
 
-**Android: κατέβασε το APK και εγκατέστησέ το:** https://github.com/BouzoukisGiannisIT/efarmogi-archaion-releases/raw/main/downloads/matheion-v0.3.0.apk
+**Android: κατέβασε το APK και εγκατέστησέ το:** https://github.com/BouzoukisGiannisIT/efarmogi-archaion-releases/raw/main/downloads/matheion-v0.3.1.apk
 (στο κινητό θα σου ζητήσει να επιτρέψεις την «εγκατάσταση από άγνωστες πηγές»)
 
 **Δοκίμασέ την στον browser (καλύτερα από κινητό):** https://bouzoukisgiannisit.github.io/efarmogi-archaion-releases/
 
 ## Εκδόσεις
+
+### v0.3.1 (16/12/2026)
+- Διαγραφή λογαριασμού (Προφίλ και `delete-account.html`).
+- «Ξέχασα τον κωδικό» και επιβεβαίωση email με 6ψήφιο κωδικό (ενεργοποιούνται με custom SMTP).
+- Καταγραφή σφαλμάτων και φιλική οθόνη σφάλματος. Λιγότερες άδειες Android.
+- APK: `downloads/matheion-v0.3.1.apk` · Web: `downloads/matheion-web-v0.3.1.zip`.
 
 ### v0.3.0 (16/12/2026)
 - Νέο όνομα και λογότυπο: **Μαθείον**.
