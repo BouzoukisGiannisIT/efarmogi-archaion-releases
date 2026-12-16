@@ -1,7 +1,7 @@
 # Για φιλοξενία εκτός GitHub Pages (Hostinger): η web εφαρμογή είναι χτισμένη με
 # baseUrl /efarmogi-archaion-releases/app, οπότε αντιστοιχίζουμε αυτή τη διαδρομή στη ρίζα.
 RewriteEngine On
-RewriteRule ^efarmogi-archaion-releases/(.*)$ /$1 [L]
+RewriteRule ^efarmogi-archaion-releases/(.*)$ $1 [L]
 
 # Ο φάκελος .git (αν το site προέρχεται από git clone) δεν σερβίρεται
 RedirectMatch 404 /\.git
